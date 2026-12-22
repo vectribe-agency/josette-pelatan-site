@@ -1,0 +1,6 @@
+content:
+  - name: site
+    label: Website content (all text, films, press, board)
+    type: file
+    path: site.json
+    format: json

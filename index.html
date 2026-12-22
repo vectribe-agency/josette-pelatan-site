@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Josette Pelatan &amp; JosetteXMP Productions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* ============================================================
+         Modern grotesk system: Inter Tight headlines, Inter body,
+         white / cream / charcoal bands, one phoenix-orange accent,
+         square corners, flat buttons.
+         ============================================================ */
+      :root {
+        --x-orange: #E8541E;                               /* fills: buttons, hero block */
+        --x-charcoal: #252828;
+        --x-white: light-dark(#FFFFFF, #141515);
+        --x-cream: light-dark(#F3EFE5, #1d1e1d);
+        --x-ink: light-dark(#252828, #F3EFE5);
+        --x-label: light-dark(#B8410F, #FF7A45);           /* orange for small text, 4.5:1 on white and cream */
+        --x-display: "Inter Tight", "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+        --sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+        --text-primary: var(--x-ink);
+        --text-secondary: light-dark(#575b5b, #b9bdbd);
+        --fill-primary: var(--x-ink);
+        --fill-primary-on: var(--x-white);
+        --fill-tertiary: var(--x-cream);
+        --stroke-primary: light-dark(#25282833, #f3efe533);
+        --stroke-secondary: light-dark(#2528281a, #f3efe51a);
+        --size-body: 16px;
+        --size-prose: 17px;
+        --lh: 1.5;
+        --r-s: 2px; --r-m: 2px; --r-l: 3px; --r-xl: 3px; --r-pill: 2px;
+        --page-max: 1200px;
+        --hark-shadow: none;
+      }
+      body { font-size: 16px; line-height: 1.55; }
+
+      /* Bands run edge to edge; their content stays on the page's column. */
+      .page { padding-block: 0; gap: 0; }
+      .main { gap: 0; }
+      .x-band { margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); background: var(--x-white); color: var(--text-primary); }
+      .section.x-band { border-top: 0; padding-block: clamp(64px, 9vw, 120px); }
+      .x-band--cream { background: var(--x-cream); }
+      .x-band--dark, .x-band--black {
+        background: var(--x-charcoal);
+        --text-primary: #F3EFE5; --text-secondary: #b9bdbd; --fill-primary: #F3EFE5; --fill-primary-on: var(--x-charcoal);
+        --stroke-primary: #f3efe533; --stroke-secondary: #f3efe51f; --x-label: #FF7A45; --fill-tertiary: #303434;
+      }
+      .x-band--black { background: #000; }
+      .x-band--orange { background: var(--x-orange); --text-primary: #000; --text-secondary: #000; --stroke-primary: #0000004d; --x-label: #000; }
+
+      /* Type */
+      .page h1, .page h2, .page h3 { font-family: var(--x-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--text-primary); }
+      .head { margin-bottom: clamp(32px, 4vw, 56px); }
+      .head h2 { font: 800 clamp(38px, 6vw, 80px)/0.98 var(--x-display); letter-spacing: -0.03em; text-transform: uppercase; }
+      .head__eyebrow, .x-eyebrow { font: 700 12px/1.3 var(--sans); text-transform: uppercase; letter-spacing: 0.14em; color: var(--x-label); }
+      .x-eyebrow { margin: 0 0 12px; }
+      .head__sub { font-size: 16px; }
+      .prose p { font-size: 17px; line-height: 1.6; }
+
+      /* Buttons: flat, square, uppercase */
+      .page .btn, .x-film .btn {
+        min-height: 48px; padding: 12px 22px; border: 0; border-radius: 2px;
+        background: var(--x-orange); color: #000;
+        font: 700 13px/1.2 var(--sans); text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer;
+      }
+      .page .btn:hover, .x-film .btn:hover { box-shadow: inset 0 0 0 100px #0000001a; }
+      .page .btn[target="_blank"]::after, .x-film .btn[target="_blank"]::after { color: inherit; font-size: 13px; }
+      .btn.x-btn--dark, .x-band--orange .btn { background: #000; color: #fff; }
+      .x-band--dark .btn.x-btn--dark { background: #F3EFE5; color: #000; }
+      .btn.x-btn--line, .x-band--orange .btn.x-btn--line { background: transparent; color: var(--text-primary); box-shadow: inset 0 0 0 2px currentColor; }
+      .btn.x-btn--line:hover { box-shadow: inset 0 0 0 2px currentColor, inset 0 0 0 100px var(--stroke-secondary); }
+      .links { gap: 12px; }
+
+      /* Header: crisp, white, sticky */
+      .x-header {
+        position: sticky; top: 0; z-index: 30;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px;
+        padding-block: 12px; border-bottom: 1px solid var(--stroke-secondary);
+      }
+      .x-brand { display: grid; gap: 2px; text-decoration: none; color: var(--text-primary); min-height: var(--tap); align-content: center; }
+      .x-brand b { font: 800 22px/1 var(--x-display); letter-spacing: -0.02em; text-transform: uppercase; }
+      .x-brand small { font: 700 12px/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--x-label); font-size: 12px; }
+      .x-header .nav { position: static; padding: 0; background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; justify-self: auto; min-width: 0; }
+      .x-header .seg { background: transparent; border-radius: 0; gap: 2px; }
+      .x-header .seg a { color: var(--text-primary); font: 700 12px/1 var(--sans); text-transform: uppercase; letter-spacing: 0.08em; border-radius: 0; padding: 16px 10px; box-shadow: inset 0 -3px 0 transparent; display: flex; align-items: center; min-height: var(--tap); }
+      .x-header .seg a:hover { color: var(--x-label); }
+      .x-header .seg a[aria-current="true"] { background: transparent; color: var(--text-primary); box-shadow: inset 0 -3px 0 var(--x-orange); }
+      .x-header .nav :focus-visible { outline-color: var(--x-orange); }
+      .x-header .theme-btn { background: transparent; color: var(--text-primary); border-radius: 2px; width: var(--tap); height: var(--tap); }
+      @media (max-width: 899px) { .x-header { padding-block: 8px 0; } .x-header .nav { width: 100%; } .section { scroll-margin-top: 120px; } }
+
+      /* Hero: cut-out on a flat orange block, bleeding off the bottom */
+      .x-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px 40px; align-items: end; padding-top: clamp(48px, 7vw, 96px); overflow: hidden; }
+      .x-hero__copy { align-self: center; padding-bottom: clamp(32px, 5vw, 72px); display: grid; gap: 20px; }
+      .x-hero h1 { font: 800 clamp(48px, 7.2vw, 100px)/0.92 var(--x-display); letter-spacing: -0.035em; text-transform: uppercase; color: #000; }
+      .x-hero__sub { font: 500 clamp(17px, 1.6vw, 20px)/1.5 var(--sans); color: #000; max-width: 34em; }
+      .x-hero__meta { font: 700 12px/1.3 var(--sans); text-transform: uppercase; letter-spacing: 0.14em; color: #000; }
+      .x-hero__img { width: 118%; max-width: none; margin: 0 -12% -6% -6%; align-self: end; }
+      @media (max-width: 899px) {
+        .x-hero { grid-template-columns: 1fr; }
+        .x-hero__copy { padding-bottom: 0; }
+        .x-hero__img { width: 112%; margin: 0 -6% -6%; }
+      }
+
+      /* Cover bar under the hero */
+      .x-cover { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; padding-block: 28px; }
+      .x-cover__lead { font: 500 17px/1.45 var(--sans); }
+      .x-cover__lead strong { font: 800 22px/1.15 var(--x-display); letter-spacing: -0.02em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+      @media (max-width: 899px) { .x-cover { grid-template-columns: 1fr; } .x-cover .btn { justify-self: start; } }
+
+      /* About: cut-out on cream */
+      .section.x-about-band { padding-bottom: 0; }
+      .x-about { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 32px 64px; align-items: end; }
+      .x-about__media { align-self: end; }
+      .x-about__media img { width: 100%; display: block; }
+      .x-about__text { align-self: center; padding-bottom: clamp(64px, 9vw, 120px); display: grid; gap: 24px; }
+      .x-about__quote { font: 800 clamp(24px, 2.6vw, 34px)/1.1 var(--x-display); letter-spacing: -0.025em; color: var(--text-primary); }
+      .x-about__quote::before { content: "“"; color: var(--x-orange); display: block; font-size: 1.8em; line-height: 0.6; margin-bottom: 8px; }
+      .x-about__cite { display: block; font: 700 12px/1.3 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--x-label); margin-top: 16px; }
+      .x-about .prose { display: grid; gap: 14px; max-width: none; }
+      @media (max-width: 899px) {
+        .x-about { grid-template-columns: 1fr; }
+        .x-about__text { order: -1; padding-bottom: 0; }
+        .x-about__media { max-width: 460px; justify-self: center; }
+      }
+
+      /* Films: featured like books — big image, bold title, short copy, two buttons */
+      .x-films { display: grid; gap: clamp(56px, 8vw, 104px); }
+      .x-filmfeat { display: grid; gap: clamp(24px, 3vw, 40px); }
+      .x-filmfeat__art { position: relative; margin-inline: calc(50% - 50vw); min-height: clamp(360px, 56vw, 640px); background: #000; overflow: hidden; display: grid; align-items: end; }
+      .x-filmfeat__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .x-filmfeat__art::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / 0.55); }
+      .x-filmfeat__over { position: relative; z-index: 1; width: min(var(--page-max), 100%); margin: 0 auto; padding: 0 var(--gutter) clamp(28px, 4vw, 56px); display: grid; gap: 14px; }
+      .x-filmfeat__over .x-eyebrow { color: #FF7A45; margin: 0; }
+      .x-filmfeat__over h3 { color: #fff; font: 800 clamp(44px, 8vw, 120px)/0.9 var(--x-display); letter-spacing: -0.04em; text-transform: uppercase; max-width: 12ch; }
+      .x-filmfeat__over small { color: #fff; font: 500 15px/1.4 var(--sans); max-width: 44em; }
+      .x-mood { font: 500 12px/1.3 var(--sans); color: #e7e3da; letter-spacing: 0.04em; }
+      .x-filmfeat__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px 56px; align-items: start; }
+      .x-filmfeat__status { display: inline-block; font: 700 12px/1.3 var(--sans); text-transform: uppercase; letter-spacing: 0.1em; padding: 8px 12px; background: var(--x-charcoal); color: #F3EFE5; border-radius: 2px; }
+      .x-filmfeat__logline { font: 500 clamp(18px, 1.8vw, 22px)/1.45 var(--sans); }
+      .x-filmfeat__right { display: grid; gap: 20px; }
+      @media (max-width: 899px) { .x-filmfeat__body { grid-template-columns: 1fr; } }
+
+      /* Film detail overlay */
+      .x-film { border: 0; border-radius: 2px; padding: 0; width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 32px); background: var(--x-white); color: var(--text-primary); }
+      .x-film::backdrop { background: rgb(0 0 0 / 0.75); }
+      .x-film__media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+      .x-film__body { padding: clamp(20px, 4vw, 36px); display: grid; gap: 14px; }
+      .x-film__body h3 { font: 800 clamp(32px, 5vw, 48px)/0.95 var(--x-display); letter-spacing: -0.03em; text-transform: uppercase; margin: 0; }
+      .x-film__body p { font: 400 16px/1.6 var(--sans); margin: 0; }
+      .x-film__body ul { margin: 0; padding-left: 18px; font: 400 15px/1.5 var(--sans); display: grid; gap: 6px; }
+      .x-film__body .x-film__lead { font: 600 19px/1.45 var(--sans); }
+      .x-film__body .fineprint { font: 500 13px/1.4 var(--sans); color: var(--text-secondary); }
+      .x-film__extra { display: grid; gap: 12px; }
+      .x-film__extra .x-eyebrow { margin: 12px 0 0; }
+      .x-film__close { position: absolute; top: 12px; right: 12px; min-width: var(--tap); min-height: var(--tap); border-radius: 2px; border: 0; background: #000; color: #fff; font: 700 22px/1 var(--sans); cursor: pointer; }
+
+      /* Tiles: initiatives and ways to help */
+      .x-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; background: var(--stroke-secondary); }
+      .x-tile { background: var(--fill-primary-on); padding: clamp(24px, 3vw, 36px); display: grid; gap: 14px; align-content: start; }
+      .x-band--cream .x-tile { background: var(--x-white); }
+      .x-tile__num { font: 800 44px/1 var(--x-display); letter-spacing: -0.03em; color: var(--x-orange); }
+      .x-tile h3 { font: 800 26px/1.02 var(--x-display); letter-spacing: -0.025em; text-transform: uppercase; }
+      .x-tile p { font: 400 16px/1.55 var(--sans); color: var(--text-secondary); }
+      .x-tile .links { margin-top: 6px; }
+
+      /* Company */
+      .x-company { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 32px 64px; align-items: start; }
+      .x-company img { width: 100%; display: block; border-radius: 2px; }
+      .x-company__text { display: grid; gap: 24px; }
+      .x-company__lead { font: 800 clamp(24px, 2.6vw, 34px)/1.1 var(--x-display); letter-spacing: -0.025em; }
+      @media (max-width: 899px) { .x-company { grid-template-columns: 1fr; } .x-company img { max-width: 200px; } }
+
+      /* Board, end-credits style (collapsible) */
+      .x-credits { border-top: 2px solid var(--text-primary); border-bottom: 2px solid var(--text-primary); margin-top: clamp(40px, 5vw, 64px); }
+      .x-credits summary { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; font: 800 clamp(20px, 2.2vw, 28px)/1.1 var(--x-display); letter-spacing: -0.02em; text-transform: uppercase; padding: 16px 0; list-style: none; }
+      .x-credits summary::-webkit-details-marker { display: none; }
+      .x-credits summary::after { content: "+"; font: 800 32px/1 var(--x-display); color: var(--x-orange); }
+      .x-credits[open] summary::after { content: "–"; }
+      .x-credits ul { list-style: none; margin: 0; padding: 16px 0 40px; display: grid; gap: 0; }
+      .x-credits li { padding: 10px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: baseline; }
+      .x-credits li small { font: 700 12px/1.4 var(--sans); text-transform: uppercase; letter-spacing: 0.12em; color: var(--x-label); text-align: right; }
+      .x-credits li span { font: 700 18px/1.35 var(--x-display); letter-spacing: -0.01em; }
+      @media (max-width: 599px) { .x-credits li { grid-template-columns: 1fr; gap: 2px; text-align: center; } .x-credits li small { text-align: center; } }
+
+      /* Press: wordmark strip plus bold list */
+      .x-wordmarks { list-style: none; margin: 0 0 clamp(40px, 5vw, 64px); padding: 28px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 40px; border-block: 1px solid var(--stroke-primary); }
+      .x-wordmarks li { font: 800 clamp(17px, 1.8vw, 22px)/1 var(--x-display); letter-spacing: -0.02em; text-transform: uppercase; color: var(--text-secondary); }
+      .stats .stat__fig { font: 800 clamp(40px, 5vw, 64px)/1 var(--x-display); letter-spacing: -0.03em; }
+      .stats .stat__label { font: 700 12px/1.3 var(--sans); text-transform: uppercase; letter-spacing: 0.12em; }
+      .x-tools { display: grid; gap: 12px; margin-bottom: 16px; }
+      .x-search { width: 100%; min-height: 52px; border: 2px solid var(--text-primary); border-radius: 2px; padding: 0 18px; font: 500 16px/1.2 var(--sans); background: var(--x-white); color: var(--text-primary); }
+      .x-search:focus { outline: 3px solid var(--x-orange); outline-offset: 0; }
+      .x-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-filter { min-height: var(--tap); padding: 0 14px; border-radius: 2px; border: 0; box-shadow: inset 0 0 0 1px var(--stroke-primary); background: transparent; color: var(--text-primary); font: 700 12px/1.2 var(--sans); text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; }
+      .x-filter[aria-pressed="true"] { background: var(--x-charcoal); color: #fff; box-shadow: none; }
+      .x-filter span { color: inherit; opacity: 0.7; margin-left: 6px; }
+      .x-count { font: 500 14px/1.3 var(--sans); color: var(--text-secondary); margin: 0 0 8px; }
+      .x-press { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--text-primary); }
+      .x-press li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--stroke-primary); }
+      .x-press__cat { font: 700 11px/1.3 var(--sans); text-transform: uppercase; letter-spacing: 0.1em; color: var(--x-label); padding-top: 10px; font-size: 12px; }
+      .x-press a { font: 700 18px/1.3 var(--x-display); letter-spacing: -0.01em; color: var(--text-primary); text-decoration: none; display: inline-block; min-height: var(--tap); padding: 6px 0; }
+      .x-press a:hover, .x-press a:focus-visible { color: var(--x-label); }
+      .x-press__src { display: block; font: 500 13px/1.3 var(--sans); color: var(--text-secondary); margin-top: 2px; }
+      .x-more { margin-top: 24px; display: flex; justify-content: center; }
+      @media (max-width: 680px) { .x-press li { grid-template-columns: 1fr; gap: 4px; } .x-press__cat { padding-top: 0; } }
+
+      /* Collaborate */
+      .x-welcome { margin-top: clamp(40px, 5vw, 64px); display: grid; gap: 20px; }
+      .x-welcome ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-welcome li { font: 700 13px/1.2 var(--sans); text-transform: uppercase; letter-spacing: 0.06em; padding: 10px 14px; background: var(--x-charcoal); color: #F3EFE5; border-radius: 2px; }
+      .x-statement { font: 800 clamp(28px, 4vw, 52px)/1 var(--x-display); letter-spacing: -0.03em; text-transform: uppercase; }
+      .x-statement em { font-style: normal; color: var(--x-label); }
+
+      /* Contact: big link rows */
+      .x-contact { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--text-primary); }
+      .x-contact li { border-bottom: 1px solid var(--stroke-primary); }
+      .x-contact a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 14px 0; color: var(--text-primary); text-decoration: none; font: 800 clamp(24px, 3.4vw, 44px)/1 var(--x-display); letter-spacing: -0.03em; text-transform: uppercase; }
+      .x-contact a small { font: 500 13px/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--text-secondary); text-align: right; }
+      .x-contact a::after { content: "\2197"; color: var(--x-orange); font-size: 0.8em; flex: none; }
+      .x-contact a:hover, .x-contact a:focus-visible { color: var(--x-label); }
+      @media (max-width: 599px) { .x-contact a small { display: none; } }
+
+      /* Footer */
+      .foot.x-band { border-top: 0; padding-block: 40px; color: var(--text-secondary); }
+      .foot.x-band p { font-size: 14px; line-height: 1.6; }
+      .foot.x-band nav a { background: transparent; box-shadow: inset 0 0 0 1px var(--stroke-primary); color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+      .foot.x-band .badge { background: #F3EFE5; color: #000; }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <div class="x-header x-band">
+        <a class="x-brand" href="#top" aria-label="Josette Pelatan, JosetteXMP Productions, back to top"><b>Josette Pelatan</b><small>JosetteXMP Productions</small></a>
+        <header class="nav glass" data-auto></header>
+      </div>
+      <main class="main">
+        <section class="x-hero x-band x-band--orange">
+          <div class="x-hero__copy">
+            <p class="x-hero__meta" data-c="hero.eyebrow"></p>
+            <h1 data-c="hero.title"></h1>
+            <p class="x-hero__sub" data-c="hero.sub"></p>
+            <div class="links">
+              <a class="btn" href="#films" data-c="hero.ctaFilms"></a>
+              <a class="btn x-btn--line" href="#about" data-c="hero.ctaAbout"></a>
+            </div>
+            <p class="x-hero__meta" data-c="hero.meta"></p>
+          </div>
+          <img class="x-hero__img" src="cutout-hero.webp" width="1050" height="818" alt="Josette Pelatan in a black blazer and red dress, seated beside her yellow Labrador" />
+        </section>
+
+        <aside class="x-cover x-band x-band--dark" aria-label="Featured">
+          <p class="x-eyebrow" data-c="feature.head"></p>
+          <p class="x-cover__lead"><strong data-c="feature.strong"></strong> <span data-c="feature.lead"></span></p>
+          <a class="btn" id="feature-link" target="_blank" rel="noopener" data-c="feature.button"></a>
+        </aside>
+
+        <section class="section x-band x-band--cream x-about-band" id="about" data-nav="About">
+          <div class="x-about">
+            <div class="x-about__media">
+              <img src="cutout-about.webp" width="770" height="900" alt="Josette Pelatan seated cross-legged, smiling" loading="lazy" />
+            </div>
+            <div class="x-about__text">
+              <div class="head">
+                <p class="head__eyebrow">About</p>
+                <h2 data-c="about.heading"></h2>
+              </div>
+              <p class="x-about__quote"><span data-c="about.quote"></span><span class="x-about__cite" data-c="about.quoteSource"></span></p>
+              <div class="prose" id="about-body"></div>
+              <div class="links" id="about-links"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section x-band" id="films" data-nav="Films">
+          <div class="head">
+            <p class="head__eyebrow">Films</p>
+            <h2 data-c="filmsHeading"></h2>
+          </div>
+          <div class="x-films">
+            <article class="x-filmfeat" id="film-documentary" data-film-key="documentary">
+              <div class="x-filmfeat__art">
+                <img src="film-documentary.jpg" alt="A lamp-lit library desk with a laptop and a camera on a tripod, overlooking El Paso at dusk" loading="lazy" />
+                <div class="x-filmfeat__over">
+                  <p class="x-eyebrow" data-c="films.documentary.kind"></p>
+                  <h3 data-c="films.documentary.title"></h3>
+                  <p class="x-mood" data-c="films.moodNote"></p>
+                </div>
+              </div>
+              <div class="x-filmfeat__body">
+                <p><span class="x-filmfeat__status" data-c="films.documentary.status"></span></p>
+                <div class="x-filmfeat__right">
+                  <p class="x-filmfeat__logline" data-c="films.documentary.logline"></p>
+                  <div class="links">
+                    <button type="button" class="btn x-btn--dark" data-film="documentary">Film details</button>
+                    <a class="btn" target="_blank" rel="noopener" data-film-support="documentary">Support the film</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="x-filmfeat" id="film-narrative" data-film-key="narrative">
+              <div class="x-filmfeat__art">
+                <img src="film-narrative.jpg" alt="A winding road through lavender fields at sunset, with an old leather suitcase on the roadside" loading="lazy" />
+                <div class="x-filmfeat__over">
+                  <p class="x-eyebrow" data-c="films.narrative.kind"></p>
+                  <h3 data-c="films.narrative.title"></h3>
+                  <small data-c="films.narrative.workingTitle"></small>
+                  <p class="x-mood" data-c="films.moodNote"></p>
+                </div>
+              </div>
+              <div class="x-filmfeat__body">
+                <p><span class="x-filmfeat__status" data-c="films.narrative.status"></span></p>
+                <div class="x-filmfeat__right">
+                  <p class="x-filmfeat__logline" data-c="films.narrative.logline"></p>
+                  <div class="links">
+                    <button type="button" class="btn x-btn--dark" data-film="narrative">Film details</button>
+                    <a class="btn" target="_blank" rel="noopener" data-film-support="narrative">Support the film</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section x-band x-band--cream" id="press" data-nav="Press">
+          <div class="head">
+            <p class="head__eyebrow">Press &amp; media</p>
+            <h2>As seen in</h2>
+            <p class="head__sub">Interviews, articles, research and talks. Search the full library or filter by type.</p>
+          </div>
+          <ul class="x-wordmarks" id="press-wordmarks" aria-label="Outlets"></ul>
+          <section class="stats" id="press-stats"></section>
+          <div class="x-tools">
+            <label class="fineprint" for="press-search">Search the press library</label>
+            <input class="x-search" id="press-search" type="search" placeholder="Search titles, outlets, topics" autocomplete="off" />
+            <div class="x-filters" id="press-filters" role="group" aria-label="Filter by type"></div>
+          </div>
+          <p class="x-count" id="press-count" aria-live="polite"></p>
+          <ul class="x-press" id="press-list"></ul>
+          <div class="x-more"><button type="button" class="btn" id="press-more">Show more</button></div>
+        </section>
+
+        <section class="section x-band x-band--dark" id="initiatives" data-nav="Initiatives">
+          <div class="head">
+            <p class="head__eyebrow">Initiatives</p>
+            <h2 data-c="initiatives.heading"></h2>
+            <p class="head__sub" data-c="initiatives.note"></p>
+          </div>
+          <div class="x-tiles" id="initiatives-tiles"></div>
+        </section>
+
+        <section class="section x-band" id="company" data-nav="Company">
+          <div class="head">
+            <p class="head__eyebrow">The production company</p>
+            <h2 data-c="company.heading"></h2>
+          </div>
+          <div class="x-company">
+            <img src="logo-sm.jpg" width="480" height="720" alt="JosetteXMP Productions LLC logo, a phoenix in orange and violet" loading="lazy" />
+            <div class="x-company__text">
+              <p class="x-company__lead" data-c="company.lead"></p>
+              <div class="prose" id="company-body"></div>
+              <div class="links" id="company-links"></div>
+            </div>
+          </div>
+          <details class="x-credits">
+            <summary data-c="company.boardLabel"></summary>
+            <ul id="board"></ul>
+          </details>
+        </section>
+
+        <section class="section x-band x-band--cream" id="collaborate" data-nav="Collaborate">
+          <div class="head">
+            <p class="head__eyebrow">Collaborate &amp; support</p>
+            <h2 data-c="collaborate.heading"></h2>
+            <p class="head__sub" data-c="collaborate.sub"></p>
+          </div>
+          <div class="x-tiles" id="collaborate-tiles"></div>
+          <div class="x-welcome">
+            <p class="x-eyebrow" data-c="collaborate.welcomeLabel"></p>
+            <ul id="collaborate-welcome"></ul>
+            <p class="x-statement" data-c="collaborate.statement"></p>
+          </div>
+        </section>
+
+        <section class="section x-band x-band--dark" id="contact" data-nav="Contact">
+          <div class="head">
+            <p class="head__eyebrow">Contact</p>
+            <h2 data-c="contact.heading"></h2>
+            <p class="head__sub" data-c="contact.sub"></p>
+          </div>
+          <ul class="x-contact" id="contact-links"></ul>
+        </section>
+      </main>
+
+      <footer class="foot x-band x-band--black">
+        <p><span id="foot-line"></span><br /><em id="foot-credit"></em></p>
+        <nav aria-label="Back to sections" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+
+    <dialog class="x-film" id="film-dialog" aria-labelledby="film-dialog-title">
+      <button type="button" class="x-film__close" id="film-close" aria-label="Close">×</button>
+      <div class="x-film__media" id="film-dialog-media"></div>
+      <div class="x-film__body">
+        <p class="fineprint" id="film-dialog-mood"></p>
+        <p class="x-eyebrow" id="film-dialog-kind"></p>
+        <h3 id="film-dialog-title"></h3>
+        <p class="fineprint" id="film-dialog-status"></p>
+        <p class="x-film__lead" id="film-dialog-logline"></p>
+        <div class="x-film__extra" id="film-dialog-extra"></div>
+        <div class="links" id="film-dialog-links"></div>
+        <p class="x-eyebrow" id="film-dialog-related-label">Related coverage</p>
+        <ul id="film-dialog-related"></ul>
+      </div>
+    </dialog>
+
+    <script>
+      /* ============================================================
+         SITE_CONTENT — edit everything on the page here.
+         Text is placed into elements marked data-c="path.to.key".
+         Images stay in the HTML above (so they are bundled with the page).
+         media: [category, title, url] — add, remove or reorder rows freely;
+         the press filters, counts and stats update by themselves.
+         ============================================================ */
+      var SITE_CONTENT = window.__SITE_CONTENT__;
+    </script>
+    <script src="hark.js"></script>
+    <script>
+      fetch("site.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){window.__SITE_CONTENT__=d;SITE_CONTENT=d;start();});
+      function start(){ (function () {
+        var C = SITE_CONTENT;
+        function get(path) { return path.split(".").reduce(function (o, k) { return o == null ? o : o[k]; }, C); }
+        function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+        function $(id) { return document.getElementById(id); }
+        function btn(l) {
+          var a = el("a", "btn" + (l[2] ? " x-btn--" + l[2] : ""), l[0]); a.href = l[1];
+          if (!/^#/.test(l[1])) { a.target = "_blank"; a.rel = "noopener"; }
+          return a;
+        }
+        function paras(id, list) { list.forEach(function (t) { $(id).appendChild(el("p", null, t)); }); }
+
+        document.querySelectorAll("[data-c]").forEach(function (n) {
+          var v = get(n.getAttribute("data-c"));
+          if (typeof v === "string") { n.textContent = v; if (!v) n.hidden = true; }
+        });
+        $("feature-link").href = C.feature.url;
+
+        paras("about-body", C.about.body);
+        C.about.links.forEach(function (l) { $("about-links").appendChild(btn([l[0], l[1], l === C.about.links[0] ? "dark" : ""])); });
+
+        document.querySelectorAll("[data-film-support]").forEach(function (a) { a.href = C.films[a.getAttribute("data-film-support")].support; });
+
+        C.press.wordmarks.forEach(function (w) { $("press-wordmarks").appendChild(el("li", null, w)); });
+
+        C.initiatives.items.forEach(function (it, i) {
+          var d = el("div", "x-tile");
+          d.appendChild(el("p", "x-tile__num", String(i + 1).padStart(2, "0")));
+          d.appendChild(el("h3", null, it[0]));
+          d.appendChild(el("p", null, it[1]));
+          if (it[2] && it[3]) { var lw = el("div", "links"); lw.appendChild(btn([it[2], it[3], ""])); d.appendChild(lw); }
+          $("initiatives-tiles").appendChild(d);
+        });
+
+        paras("company-body", C.company.body);
+        C.company.links.forEach(function (l, i) { $("company-links").appendChild(btn([l[0], l[1], i ? "dark" : ""])); });
+        C.company.board.forEach(function (b) { var li = el("li"); li.appendChild(el("small", null, b[0])); li.appendChild(el("span", null, b[1])); $("board").appendChild(li); });
+
+        C.collaborate.ways.forEach(function (w) {
+          var d = el("div", "x-tile");
+          d.appendChild(el("h3", null, w[0]));
+          d.appendChild(el("p", null, w[1]));
+          var lw = el("div", "links"); w[2].forEach(function (l) { lw.appendChild(btn(l)); }); d.appendChild(lw);
+          $("collaborate-tiles").appendChild(d);
+        });
+        C.collaborate.welcome.forEach(function (w) { $("collaborate-welcome").appendChild(el("li", null, w)); });
+
+        C.contact.links.forEach(function (l) {
+          var li = el("li"); var a = el("a", null, l[0]); a.href = l[2]; a.target = "_blank"; a.rel = "noopener";
+          a.appendChild(el("small", null, l[1])); li.appendChild(a); $("contact-links").appendChild(li);
+        });
+
+        $("foot-line").textContent = C.footer;
+        $("foot-credit").textContent = C.footerCredit;
+
+        var media = C.media.map(function (m) { return { cat: m[0], title: m[1], url: m[2] }; });
+        function host(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
+
+        /* Film overlays */
+        var dlg = $("film-dialog");
+        document.querySelectorAll("[data-film]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var f = C.films[b.getAttribute("data-film")];
+            var media_ = $("film-dialog-media");
+            media_.innerHTML = "";
+            var img = b.closest(".x-filmfeat").querySelector("img");
+            if (img) { var c = img.cloneNode(false); c.removeAttribute("loading"); media_.appendChild(c); }
+            $("film-dialog-mood").textContent = C.films.moodNote;
+            $("film-dialog-kind").textContent = f.kind;
+            $("film-dialog-title").textContent = f.title;
+            $("film-dialog-status").textContent = (f.workingTitle ? f.workingTitle + " · " : "") + "Status: " + f.status;
+            $("film-dialog-logline").textContent = f.logline;
+            var ex = $("film-dialog-extra");
+            ex.innerHTML = "";
+            f.synopsis.forEach(function (t) { ex.appendChild(el("p", null, t)); });
+            f.sections.forEach(function (s) {
+              ex.appendChild(el("p", "x-eyebrow", s[0]));
+              if (Array.isArray(s[1])) { var u = el("ul"); s[1].forEach(function (t) { u.appendChild(el("li", null, t)); }); ex.appendChild(u); }
+              else ex.appendChild(el("p", null, s[1]));
+            });
+            var lk = $("film-dialog-links");
+            lk.innerHTML = "";
+            f.links.forEach(function (l) {
+              var a = btn(l);
+              if (/^#/.test(l[1])) a.addEventListener("click", function () { dlg.close(); });
+              lk.appendChild(a);
+            });
+            var ul = $("film-dialog-related");
+            ul.innerHTML = "";
+            var rel = media.filter(function (m) { return f.related.test(m.title); });
+            rel.forEach(function (m) {
+              var li = el("li"); var a = el("a", "link", m.title); a.href = m.url; a.target = "_blank"; a.rel = "noopener";
+              li.appendChild(a); ul.appendChild(li);
+            });
+            document.getElementById("film-dialog-related-label").hidden = !rel.length;
+            if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+          });
+        });
+        document.getElementById("film-close").addEventListener("click", function () { dlg.close(); });
+        dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+        /* Press stats */
+        function count(cat) { return media.filter(function (m) { return m.cat === cat; }).length; }
+        var stats = [[media.length, "Press & media pieces"], [count("Magazine Features & Interviews"), "Magazine features"], [count("Published Articles (by Josette)"), "Articles by Josette"], [count("Podcasts"), "Podcasts & live events"]];
+        var st = document.getElementById("press-stats");
+        stats.forEach(function (s) { var d = el("div", "stat"); d.appendChild(el("span", "stat__fig", String(s[0]))); d.appendChild(el("span", "stat__label", s[1])); st.appendChild(d); });
+
+        /* Press library: filter, search, show more */
+        var cats = [];
+        media.forEach(function (m) { if (cats.indexOf(m.cat) < 0) cats.push(m.cat); });
+        var state = { cat: "All", q: "", shown: C.pageSize };
+        var fwrap = document.getElementById("press-filters");
+        ["All"].concat(cats).forEach(function (c) {
+          var b = el("button", "x-filter", c);
+          b.type = "button";
+          b.appendChild(el("span", null, String(c === "All" ? media.length : count(c))));
+          b.setAttribute("aria-pressed", c === state.cat ? "true" : "false");
+          b.addEventListener("click", function () {
+            state.cat = c; state.shown = C.pageSize;
+            fwrap.querySelectorAll(".x-filter").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+            render();
+          });
+          fwrap.appendChild(b);
+        });
+        document.getElementById("press-search").addEventListener("input", function (e) { state.q = e.target.value.trim().toLowerCase(); state.shown = C.pageSize; render(); });
+        var more = document.getElementById("press-more");
+        more.addEventListener("click", function () { state.shown += C.pageSize; render(); });
+
+        function render() {
+          var list = media.filter(function (m) {
+            return (state.cat === "All" || m.cat === state.cat) && (!state.q || (m.title + " " + m.cat + " " + host(m.url)).toLowerCase().indexOf(state.q) >= 0);
+          });
+          var ul = document.getElementById("press-list");
+          ul.innerHTML = "";
+          list.slice(0, state.shown).forEach(function (m) {
+            var li = el("li");
+            li.appendChild(el("span", "x-press__cat", m.cat));
+            var d = el("div");
+            var a = el("a", null, m.title); a.href = m.url; a.target = "_blank"; a.rel = "noopener";
+            d.appendChild(a); d.appendChild(el("span", "x-press__src", host(m.url)));
+            li.appendChild(d); ul.appendChild(li);
+          });
+          document.getElementById("press-count").textContent = list.length ? "Showing " + Math.min(state.shown, list.length) + " of " + list.length : "Nothing matches that search.";
+          more.hidden = list.length <= state.shown;
+        }
+        render();
+      })(); }
+    </script>
+  </body>
+</html>
